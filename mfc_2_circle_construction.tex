@@ -1,0 +1,854 @@
+\documentclass[10pt]{article}
+\input{mfc_preamble}
+
+\mfgsubtitle{The Circular Construction}
+
+% First-level sections start on a new page (this document only)
+\AddToHook{cmd/section/before}{\clearpage}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document is devoted to the circular construction, the simplest
+construction of the geometric framework introduced in the previous document.
+The centre~$O$ is the circumcentre of the triangle, the points associated
+with the pairs of vertices are all equal to~$O$, and the shapes are the discs
+centred at~$O$ passing through the points $A'$, $B'$, $C'$. We first describe
+this construction and compute its crowns, its radial areas and the
+associated functional, denoted~$\mathcal{S}$, explicitly. We then carry out a complete study of this
+functional: its symmetries and the resulting study domain, the
+correspondence between acute and obtuse triangles that preserves it, its
+dependence on the parameter~$\lambda$, its regularity, its expressions along
+particular sections, which also give its behaviour at the boundary of the
+domain, its critical points and local maxima, and its level curves.
+\end{abstract}
+
+\renewcommand{\abstractname}{Résumé}
+\begin{abstract}
+Ce document est consacré à la construction circulaire, la plus simple des
+constructions du socle géométrique introduit dans le document précédent. Le
+centre~$O$ est le centre du cercle circonscrit au triangle, les points
+associés aux paires de sommets sont tous égaux à~$O$, et les formes sont les
+disques de centre~$O$ passant par les points $A'$, $B'$, $C'$. Nous décrivons
+d'abord cette construction, et calculons explicitement ses couronnes, ses
+aires radiales et la fonctionnelle associée, notée~$\mathcal{S}$. Nous menons ensuite une étude
+complète de cette fonctionnelle~: ses symétries et le domaine d'étude qui en
+résulte, sa dépendance en le paramètre~$\lambda$, sa régularité, ses
+expressions le long de sections particulières, ses points critiques et ses
+maxima locaux, son comportement au bord du domaine et ses courbes de niveau.
+\end{abstract}
+
+\clearpage
+
+\section{The circular construction}
+
+\subsection{Definition of the construction}
+
+The circular construction is defined by the following two rules.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O) = O$; hence $A_0 = B_0 = C_0 = O$.
+\item The rule~$K$ is: $K_{O,f}(X;Y,Z)(\lambda)$ is the disc of centre~$O$
+whose boundary passes through $X' = O + \lambda(X - O)$. Since $O$ is the
+centre of the circle of radius~$1$ circumscribed about the triangle, this disc
+has radius~$\lambda$.
+\end{itemize}
+In particular, $K_A(\lambda) = K_B(\lambda) = K_C(\lambda)$.
+
+We denote by $\mathcal{S}(T,\lambda)$ the functional $\mathcal{F}(T,\lambda)$ of the
+circular construction, and by $\mathcal{S}_A$, $\mathcal{S}_B$, $\mathcal{S}_C$ its
+contributions $\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_circle_construction.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_circle_construction.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_circle\_construction.pdf} not yet generated.}}%
+}
+\caption{Circular construction for $\lambda = 1.4$. The points $A_0$, $B_0$, $C_0$ coincide with~$O$; the shape $K_A(1)$ is the disc bounded by the circumscribed circle, and $K_A(1.4)$ is the disc of centre~$O$ whose boundary passes through~$A'$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_circle_construction.ipynb}{open in Colab}.}
+\label{fig:circle-construction}
+\end{figure}
+
+
+\subsection{Crowns and radial areas}
+
+Since $K_A(\lambda) = K_B(\lambda) = K_C(\lambda)$ is the disc of centre~$O$
+and radius~$\lambda$, the three crowns are equal:
+\[
+\mathcal{C}_A(\lambda) = \mathcal{C}_B(\lambda) = \mathcal{C}_C(\lambda)
+= \pi\lambda^2 - \pi = \pi(\lambda^2 - 1).
+\]
+
+For the radial area at vertex~$A$, we have $OA = OC = 1$, and the distance
+from~$C$ to the line~$(OA)$ is $CH = \bigl|\sin \widehat{AOC}\bigr|$, where
+$\widehat{AOC} \in [0,\pi]$ denotes the angle between the half-lines $[OA)$
+and $[OC)$. Hence
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\bigl|\sin \widehat{AOC}\bigr| .
+\]
+By the inscribed angle theorem, $\widehat{AOC} = 2B$ if $B \le \pi/2$, and
+$\widehat{AOC} = 2\pi - 2B$ if $B \ge \pi/2$. In both cases
+$\bigl|\sin \widehat{AOC}\bigr| = \lvert \sin 2B \rvert$, and by circular
+permutation
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2B \rvert, \qquad
+\mathcal{A}_B(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2C \rvert, \qquad
+\mathcal{A}_C(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2A \rvert .
+\]
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_circle_crown_radial.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_circle_crown_radial.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_circle\_crown\_radial.pdf} not yet generated.}}%
+}
+\caption{The same configuration as in Figure~\ref{fig:circle-construction}, with the crown $\mathcal{C}_A(1.4)$ and the triangle $AA'C$, of area $\mathcal{A}_A(1.4)$, highlighted. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_circle_crown_radial.ipynb}{open in Colab}.}
+\label{fig:circle-crown-radial}
+\end{figure}
+
+
+\subsection{The functional}
+
+Let $\lambda > 1$. By the previous subsection,
+$\mathcal{A}_A(\lambda) = \tfrac{1}{2}(\lambda - 1)\lvert \sin 2B \rvert$ and
+$\mathcal{C}_A(\lambda) = \pi(\lambda^2 - 1) = \pi(\lambda - 1)(\lambda + 1)$,
+with $\lambda - 1 > 0$. Hence
+\[
+\mathcal{S}_A(T,\lambda)
+= \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+= \frac{\tfrac{1}{2}(\lambda - 1)\lvert \sin 2B \rvert}{\pi(\lambda - 1)(\lambda + 1)}
+= \frac{\lvert \sin 2B \rvert}{2\pi(\lambda + 1)} .
+\]
+By circular permutation,
+$\mathcal{S}_B(T,\lambda) = \lvert \sin 2C \rvert / \bigl(2\pi(\lambda + 1)\bigr)$
+and
+$\mathcal{S}_C(T,\lambda) = \lvert \sin 2A \rvert / \bigl(2\pi(\lambda + 1)\bigr)$,
+so that
+\[
+\boxed{\;
+\mathcal{S}(T,\lambda)
+= \mathcal{S}_A + \mathcal{S}_B + \mathcal{S}_C
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}
+       {2\pi(\lambda + 1)}
+\;}
+\]
+
+\paragraph{Expression in terms of the area of the triangle.}
+Since $A + B + C = \pi$, at most one angle of the triangle is greater than
+or equal to~$\pi/2$. We first establish two identities.
+
+\emph{Area of the triangle.} The circumradius being~$1$, the law of sines
+gives $BC = 2\sin A$ and $CA = 2\sin B$. Hence
+\[
+\operatorname{Area}(ABC) = \tfrac{1}{2}\, BC \cdot CA \cdot \sin C
+= 2 \sin A \sin B \sin C .
+\]
+
+\emph{A trigonometric identity.} Using $\sin(A + B) = \sin C$ and
+$\cos(A + B) = -\cos C$,
+\begin{align*}
+\sin 2A + \sin 2B &= 2 \sin(A + B) \cos(A - B) = 2 \sin C \cos(A - B), \\
+\sin 2C &= 2 \sin C \cos C = -2 \sin C \cos(A + B),
+\end{align*}
+hence
+\[
+\sin 2A + \sin 2B + \sin 2C
+= 2 \sin C \bigl(\cos(A - B) - \cos(A + B)\bigr)
+= 4 \sin A \sin B \sin C .
+\]
+
+\emph{Non-obtuse triangle.} If $A, B, C \le \pi/2$, then
+$2A, 2B, 2C \in \left]0, \pi\right]$, so the three sines $\sin 2A$,
+$\sin 2B$, $\sin 2C$ are non-negative and the absolute values can be
+removed:
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)
+= \tfrac{1}{2}\,(\sin 2A + \sin 2B + \sin 2C)
+= 2 \sin A \sin B \sin C ,
+\]
+that is,
+\[
+\boxed{\;\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = \operatorname{Area}(ABC)\;}
+\]
+
+\emph{Triangle obtuse at~$A$.} If $A > \pi/2$, then $B, C < \pi/2$, so
+$\sin 2B > 0$, $\sin 2C > 0$ and $\sin 2A < 0$. Hence
+\[
+\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert
+= (\sin 2A + \sin 2B + \sin 2C) - 2 \sin 2A
+= 4 \sin A \sin B \sin C - 4 \sin A \cos A .
+\]
+Since $\cos A = -\cos(B + C) = \sin B \sin C - \cos B \cos C$, this sum
+equals $4 \sin A \cos B \cos C$, and therefore, as $\sin B > 0$ and
+$\sin C > 0$,
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = 2 \sin A \cos B \cos C ,
+\]
+that is,
+\[
+\boxed{\;\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = \operatorname{Area}(ABC)\, \cot B \cot C\;}
+\]
+The cases of a triangle obtuse at~$B$ or at~$C$ follow by circular
+permutation. For a right triangle at~$A$, both expressions agree, since
+$B + C = \pi/2$ gives $\cot B \cot C = 1$.\editnote{Représentation en coordonnées barycentriques (ternaire)~: plus lisible que les coordonnées $(A,B)$ (symétries et maxima visibles directement). À maîtriser, puis décider quelle représentation prendre par défaut, coordonnées $(A,B)$ ou barycentriques, pour la suite des documents.}
+
+Since $\pi(\lambda + 1) > 0$ does not depend on~$T$, the graph of
+$\pi(\lambda + 1)\,\mathcal{S}$ has the same shape as that of~$\mathcal{S}$
+for every $\lambda > 1$. Figure~\ref{fig:S-3d-chambers} shows it on the
+study domain.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_3d_chambers.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_3d_chambers.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_S\_3d\_chambers.pdf} not yet generated.}}%
+}
+\caption{Graph of $\pi(\lambda + 1)\,\mathcal{S} = \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)$ on the study domain $A \ge B \ge C$, $A \ge C \ge B$, in the coordinates $(A,B)$. Above the acute triangles the surface is blue, above the obtuse triangles it is orange; in the base plane, the right triangles $A = \pi/2$ lie on the dark red line. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_3d_chambers.ipynb}{open in Colab}.}
+\label{fig:S-3d-chambers}
+\end{figure}
+
+\begin{qabox}{What does the graph look like on the whole domain?}
+The expression of~$\mathcal{S}$ is unchanged by any permutation of the
+angles $A$, $B$, $C$. On the whole domain~$\mathcal{D}$, the graph is
+therefore made of copies of the graph on the study domain, exchanged by the
+reflections in the lines of the isosceles triangles
+(Figure~\ref{fig:S-3d-domain}). The acute triangles lie above the triangle
+of vertices $(\pi/2,0)$, $(\pi/2,\pi/2)$, $(0,\pi/2)$, and the obtuse
+triangles above the three corners of~$\mathcal{D}$.
+
+\begin{center}
+\IfFileExists{figures/questions/fig_S_3d_domain.pdf}{%
+  \includegraphics[width=0.75\linewidth]{questions/fig_S_3d_domain.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_S\_3d\_domain.pdf} not yet generated.}}%
+}
+\captionof{figure}{Graph of $\pi(\lambda + 1)\,\mathcal{S}$ on the whole domain~$\mathcal{D}$, with the same colours as in Figure~\ref{fig:S-3d-chambers}; the boundaries of the six Weyl chambers are dashed in the base plane. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/questions/fig_S_3d_domain.ipynb}{open in Colab}.}
+\label{fig:S-3d-domain}
+\end{center}
+\end{qabox}
+
+
+
+\section{Study of the functional}
+
+\subsection{Symmetries and study domain}
+
+The expression
+\[
+\mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}
+       {2\pi(\lambda + 1)}
+\]
+does not change under any permutation of the angles $A$, $B$, $C$. It is
+therefore unchanged both by a circular permutation of the names of the
+vertices, which holds for every construction (Document~0), and by the
+exchange of two vertices. A triangle~$T$ and its image~$\overline{T}$ under
+a reflection have the same angles; with the notation of the paragraph
+``Order of traversal'' of Document~0, the functional obtained with the reverse
+order of the vertices therefore satisfies
+\[
+\mathcal{S}_-(T) = \mathcal{S}(\overline{T}) = \mathcal{S}(T).
+\]
+
+The study domain is that of Document~0, made of the two chambers
+$A \ge B \ge C$ and $A \ge C \ge B$. Exchanging $B$ and~$C$ maps the point
+$(A,B)$ of the first chamber to the point $(A, \pi - A - B)$ of the second,
+its mirror image in the line $B = C$, of equation $A + 2B = \pi$. Since
+\[
+\mathcal{S}(A, B) = \mathcal{S}(A, \pi - A - B),
+\]
+the graph of~$\mathcal{S}$ over the study domain is symmetric with respect to
+the vertical plane containing this line (Figure~\ref{fig:S-3d-chambers}), and
+$\mathcal{S}$ is known on the whole study domain as soon as it is known on
+the chamber $A \ge B \ge C$. We nevertheless keep both chambers, to stay
+within the framework of Document~0.
+
+\begin{qabox}{What are $\mathcal{S}_{\mathrm{s}}$ and $\mathcal{S}_{\mathrm{a}}$?}
+The symmetric and antisymmetric functionals of Document~0 are here
+\[
+\mathcal{S}_{\mathrm{s}} = \tfrac{1}{2}\,(\mathcal{S} + \mathcal{S}_-),
+\qquad
+\mathcal{S}_{\mathrm{a}} = \tfrac{1}{2}\,(\mathcal{S} - \mathcal{S}_-).
+\]
+Since $\mathcal{S}_- = \mathcal{S}$,
+\[
+\mathcal{S}_{\mathrm{s}} = \mathcal{S},
+\qquad
+\mathcal{S}_{\mathrm{a}} = 0.
+\]
+For every point~$P$ of the chamber $A \ge B \ge C$, with mirror
+point~$\overline{P}$ in the chamber $A \ge C \ge B$, the relations
+$\mathcal{S}(P) = \mathcal{S}_{\mathrm{s}}(P) + \mathcal{S}_{\mathrm{a}}(P)$ and
+$\mathcal{S}(\overline{P}) = \mathcal{S}_{\mathrm{s}}(P) - \mathcal{S}_{\mathrm{a}}(P)$
+of Document~0 give $\mathcal{S}(P) = \mathcal{S}(\overline{P})$.
+\end{qabox}
+
+\subsection{Correspondence between acute and obtuse triangles}
+
+\paragraph{Definition.}
+Let $ABC$ be a triangle whose angles $B$ and~$C$ are acute, as is every
+triangle of the study domain, and let~$H$ be its orthocentre. We write
+\[
+\Phi(ABC) = HBC
+\]
+for the triangle obtained by replacing the vertex~$A$ by~$H$. This
+definition involves no construction.
+
+\paragraph{Angles of $HBC$.}
+Since the angles $C$ and~$B$ are acute, the feet of the altitudes from~$B$
+and from~$C$ lie on the rays $[CA)$ and~$[BA)$. The rays from~$B$ and
+from~$C$ carrying these altitudes are therefore on the same side of~$(BC)$
+as~$A$, and make with~$[BC]$ the angles $\pi/2 - C$ at~$B$ and $\pi/2 - B$
+at~$C$, by the right triangles formed with the feet. These two angles add up
+to $\pi - (B + C) = A < \pi$: the two rays meet, at~$H$, and the angle at~$H$
+of the triangle~$HBC$ is $\pi - (\pi/2 - C) - (\pi/2 - B) = B + C = \pi - A$.
+The angles of~$HBC$, in
+the order of the vertices $H$, $B$, $C$, are therefore
+\[
+(\pi - A,\ \pi/2 - C,\ \pi/2 - B).
+\]
+
+\paragraph{Properties.}
+\begin{enumerate}
+\item We have $\pi - A > \pi/2$ if and only if $A < \pi/2$: if $ABC$ is
+acute, $HBC$ is obtuse at~$H$, and if $ABC$ is obtuse at~$A$, $HBC$ is acute.
+If $ABC$ is right-angled at~$A$, then $H = A$ and $HBC = ABC$.
+\item The angles of~$HBC$ at $B$ and~$C$ are acute, so $\Phi(HBC)$ is
+defined. Since $(AH) \perp (BC)$, $(BA) \perp (CH)$ and $(CA) \perp (BH)$,
+the point~$A$ is the orthocentre of~$HBC$, and $\Phi(HBC) = ABC$: $\Phi$ is an
+involution.
+\item The angles of $HBC$ satisfy
+$\lvert \sin 2(\pi - A) \rvert = \lvert \sin 2A \rvert$,
+$\lvert \sin (\pi - 2C) \rvert = \lvert \sin 2C \rvert$ and
+$\lvert \sin (\pi - 2B) \rvert = \lvert \sin 2B \rvert$. By the previous
+subsection, $\mathcal{S}$ does not depend on the order of the angles, so
+\[
+\boxed{\;\mathcal{S}\bigl(\Phi(T),\lambda\bigr) = \mathcal{S}(T,\lambda)\;}
+\]
+for every triangle~$T$ of the study domain and every $\lambda > 1$.
+\end{enumerate}
+
+\paragraph{Position in the study domain.}
+The largest angle of~$HBC$ is not always the one at~$H$. For $HBC$ to lie in
+the study domain as it is named, we need $\pi - A \ge \pi/2 - C$ and
+$\pi - A \ge \pi/2 - B$, that is $A - C \le \pi/2$ and $A - B \le \pi/2$.
+These conditions hold if $ABC$ is acute. If $ABC$ is obtuse, they may fail:
+for $ABC = (170^\circ, 5^\circ, 5^\circ)$, we get
+$HBC = (10^\circ, 85^\circ, 85^\circ)$. The vertices of~$HBC$ must then be
+renamed to place it in the study domain, which does not change the value
+of~$\mathcal{S}$.
+
+\paragraph{Consequence.}
+Every value taken by~$\mathcal{S}$ on an obtuse triangle is taken on an acute
+triangle, and conversely: $\mathcal{S}$ does not distinguish an acute
+triangle from its obtuse counterpart. For instance, the equilateral triangle
+corresponds to the triangle $(2\pi/3, \pi/6, \pi/6)$.
+
+The equality $\mathcal{S} \circ \Phi = \mathcal{S}$ is specific to the
+circular construction: it does not hold for an arbitrary construction, nor
+even for the limit of every construction as $\lambda \to +\infty$
+(Document~4).
+
+\subsection{Dependence on \texorpdfstring{$\lambda$}{lambda}}
+
+By Subsection~1.3,
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)
+= \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)
+\]
+does not depend on~$\lambda$: the parameter enters only through the factor
+$1/\bigl(\pi(\lambda + 1)\bigr)$, which does not depend on the triangle. The
+following properties result.
+
+\begin{enumerate}
+\item \emph{Ratios.} For two triangles $T$ and~$T'$ with
+$\mathcal{S}(T',\lambda) \neq 0$, the ratio
+$\mathcal{S}(T,\lambda)/\mathcal{S}(T',\lambda)$ does not depend on~$\lambda$.
+The critical points, maxima and level curves of
+$T \mapsto \mathcal{S}(T,\lambda)$ are those of
+$T \mapsto \pi(\lambda + 1)\, \mathcal{S}(T,\lambda)$, for every
+$\lambda > 1$; they are studied on $\pi(\lambda + 1)\, \mathcal{S}$ in what
+follows.
+\item \emph{Variation in~$\lambda$.} For a fixed triangle~$T$,
+\[
+\frac{\partial \mathcal{S}}{\partial \lambda}(T,\lambda)
+= -\,\frac{\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)}{\pi(\lambda + 1)^2} ,
+\]
+so $\lambda \mapsto \mathcal{S}(T,\lambda)$ is strictly decreasing on
+$\left]1,+\infty\right[$ if $\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) > 0$,
+and identically zero otherwise.
+\item \emph{Limit at $\lambda = 1$.} For $\lambda = 1$, the crown and the
+radial area vanish, and $\mathcal{S}$ is not defined by the ratio. The
+expression nevertheless has a limit:
+\[
+\lim_{\lambda \to 1^+} \mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{4\pi} .
+\]
+\item \emph{Behaviour as $\lambda \to +\infty$.} We have
+$\mathcal{S}(T,\lambda) \to 0$, and
+\[
+\lim_{\lambda \to +\infty} \lambda\, \mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{2\pi} ,
+\]
+the limit used as a reference in Document~4.
+\end{enumerate}
+
+\subsection{Regularity}
+
+In this subsection, $\pi(\lambda + 1)\,\mathcal{S}$ is viewed as a function
+of the angles $(A,B)$ on the domain~$\mathcal{D}$, with $C = \pi - A - B$.
+Since $\sin 2C = -\sin 2(A + B)$,
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A,B)
+= \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert
++ \lvert \sin 2(A + B) \rvert\bigr).
+\]
+
+\paragraph{Continuity.}
+It is a sum of continuous functions: $\pi(\lambda + 1)\,\mathcal{S}$ is
+continuous on the whole of~$\mathcal{D}$, boundary included.
+
+\paragraph{Regularity away from right triangles.}
+For a non-degenerate triangle, the angles lie in $\left]0,\pi\right[$, and
+$\sin 2X = 0$ with $X \in \left]0,\pi\right[$ is equivalent to $X = \pi/2$.
+Away from the three lines $A = \pi/2$, $B = \pi/2$ and $C = \pi/2$, each sine
+therefore keeps a constant sign near each point, the absolute values can be
+removed there, and $\pi(\lambda + 1)\,\mathcal{S}$ is of class~$C^\infty$ in
+the interior of~$\mathcal{D}$ minus these lines. In the study domain, where
+$A$ is the largest angle, only the line $A = \pi/2$ crosses the interior; by
+Subsection~1.3,
+\[
+\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \sin B \sin C
+\quad\text{if } A \le \pi/2,
+\qquad
+\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \cos B \cos C
+\quad\text{if } A \ge \pi/2 .
+\]
+
+\paragraph{The fold along right triangles.}
+Near a point of the line $A = \pi/2$ interior to the study domain,
+$\sin 2B > 0$ and $\sin 2C > 0$, so
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A,B)
+= \tfrac{1}{2}\bigl(\varepsilon \sin 2A + \sin 2B - \sin 2(A + B)\bigr),
+\]
+with $\varepsilon = 1$ if $A \le \pi/2$ and $\varepsilon = -1$ if
+$A \ge \pi/2$. The difference between the two expressions is $-\sin 2A$,
+which vanishes on the line: the two pieces join continuously, and on the line
+$\pi(\lambda + 1)\,\mathcal{S}(\pi/2, B) = \sin 2B$.
+
+The partial derivative in~$A$, with $B$ fixed, is
+$\varepsilon \cos 2A - \cos 2(A + B)$. At $A = \pi/2$, where
+$\cos 2A = -1$ and $\cos 2(A + B) = \cos 2C$, its left and right limits are
+\[
+\partial_A^-\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = -1 - \cos 2C ,
+\qquad
+\partial_A^+\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = 1 - \cos 2C ,
+\]
+with $C = \pi/2 - B$. The jump equals~$2$ at every point of the line: the
+function is differentiable at no point of the line $A = \pi/2$. The gradient
+jumps by the vector $(2,0)$, normal to the line, while the restriction to the
+line, $B \mapsto \sin 2B$, is of class~$C^\infty$. The graph therefore has a
+fold along the right triangles (Figure~\ref{fig:S-fold}).
+
+Since $-1 - \cos 2C = -2\cos^2 C$ and $1 - \cos 2C = 2\sin^2 C$, the
+angle~$\theta$ between the two half-tangents at a point of the fold (opening of the fold), in the
+graph of $A \mapsto \pi(\lambda + 1)\,\mathcal{S}(A,B)$ with $A$ in radians, is
+\[
+\theta = \pi - \arctan\bigl(2\sin^2 C\bigr) - \arctan\bigl(2\cos^2 C\bigr),
+\qquad C = \pi/2 - B .
+\]
+For the isosceles right triangle ($C = \pi/4$), $\theta = \pi/2$.
+
+Since $-1 - \cos 2C \le 0 \le 1 - \cos 2C$, the restriction of
+$\pi(\lambda + 1)\,\mathcal{S}$ to a line $B = \text{constant}$ has a local
+minimum at $A = \pi/2$: along each of these lines, the right triangle is a
+local minimum. On the whole study domain, the restriction to the line
+$B = B_0$, with $B_0 \in \left]0, \pi/2\right[$, is defined for
+$\max\bigl(B_0, (\pi - B_0)/2\bigr) \le A \le \pi - B_0$, and, since
+$\sin C = \sin(A + B_0)$ and $\cos C = -\cos(A + B_0)$,
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A, B_0) =
+\begin{cases}
+2 \sin A \,\sin B_0 \,\sin(A + B_0) & \text{if } A \le \pi/2,\\[2pt]
+-2 \sin A \,\cos B_0 \,\cos(A + B_0) & \text{if } A \ge \pi/2.
+\end{cases}
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_fold.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_fold.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_fold.pdf} not yet generated.}}%
+}
+\caption{Restrictions of $\pi(\lambda + 1)\,\mathcal{S}$ to the lines $B = B_0$ of the study domain, for $B_0 = \pi/12$, $\pi/6$, $\pi/4$, $\pi/3$, as functions of~$A$. The dashed vertical line is $A = \pi/2$, where each curve has a corner. The value of~$\lambda$ plays no role. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_fold.ipynb}{open in Colab}.}
+\label{fig:S-fold}
+\end{figure}
+
+
+The partial derivatives remain bounded on~$\mathcal{D}$ minus the three
+lines: $\pi(\lambda + 1)\,\mathcal{S}$ is Lipschitz on~$\mathcal{D}$. The
+behaviour at the boundary of the domain, made of degenerate triangles, is
+studied with the particular sections (Subsection~2.5).
+
+\subsection{Particular sections}
+
+We still write $\pi(\lambda + 1)\,\mathcal{S}$ for the function of the
+angles studied in the previous subsection. The sections below are its
+restrictions to segments of the study domain; each is a function of a single
+variable, whose exact expression is given. On the boundary of the domain,
+made of degenerate triangles, $\pi(\lambda + 1)\,\mathcal{S}$ is defined by
+continuity.
+
+\paragraph{Rays from the vertex $A = \pi$.}
+For $t \in \left[0,+\infty\right]$, the ray of ratio $B/C = t$ is made of
+the triangles
+\[
+A = \pi - u, \qquad B = \alpha u, \qquad C = (1 - \alpha)\, u,
+\qquad\text{with}\quad \alpha = \frac{t}{1 + t} \in [0,1],
+\quad u = B + C \ge 0 .
+\]
+The values $t = 0$ and $t = +\infty$ correspond to the sides $B = 0$ and
+$C = 0$ of the domain. Exchanging $B$ and~$C$ (Subsection~2.1) replaces $t$
+by $1/t$ without changing the value; it is therefore enough to take
+$t \in [0,1]$, that is $\alpha \in [0, 1/2]$, which places the ray in the
+chamber $A \ge C \ge B$. The ray stays there as long as $A \ge C$, that is
+$u \le \pi/(2 - \alpha)$; it then ends at the isosceles triangle $A = C$.
+
+Since $\lvert \sin 2A \rvert = \lvert \sin 2u \rvert$, and
+$\alpha u \le (1 - \alpha)\, u \le \pi/2$ on this segment, the expressions of
+Subsection~1.3 give
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+\begin{cases}
+2 \sin u \,\cos(\alpha u)\, \cos\bigl((1 - \alpha) u\bigr)
+& \text{if } 0 \le u \le \pi/2 \quad (A \ge \pi/2),\\[4pt]
+2 \sin u \,\sin(\alpha u)\, \sin\bigl((1 - \alpha) u\bigr)
+& \text{if } \pi/2 \le u \le \pi/(2 - \alpha) \quad (A \le \pi/2).
+\end{cases}
+\]
+Both expressions equal $\sin(\alpha\pi)$ at $u = \pi/2$, where the ray
+crosses the fold of Subsection~2.4. For $t = 1$, the ray is the line of
+isosceles triangles $B = C$, and it ends at the equilateral triangle, where
+the value is $3\sqrt3/4$ (Figure~\ref{fig:S-rays-vertex}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_vertex.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_vertex.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_vertex.pdf} not yet generated.}}%
+}
+\caption{Sections of $\pi(\lambda + 1)\,\mathcal{S}$ along the rays from the vertex $A = \pi$, for $t = B/C = 0$, $1/4$, $1/2$, $1$, as functions of $u = \pi - A$, up to the isosceles triangle $A = C$. The dashed vertical line is $u = \pi/2$; the dotted horizontal line is the maximum $3\sqrt3/4$. The value of~$\lambda$ plays no role. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_vertex.ipynb}{open in Colab}.}
+\label{fig:S-rays-vertex}
+\end{figure}
+
+
+\paragraph{Behaviour at the boundary.}
+The extreme values of~$u$ and~$t$ give the behaviour on the boundary of the
+study domain.
+\begin{itemize}
+\item \emph{At the vertex $A = \pi$.} As $u \to 0$,
+$\pi(\lambda + 1)\,\mathcal{S} = 2u + O(u^3)$, whatever~$t$: the value tends
+to~$0$, with the same slope~$2$ in every direction.
+\item \emph{On the side $B = 0$} ($t = 0$, $\alpha = 0$). The segment stops
+at $u = \pi/2$ and the second expression disappears; we get
+$\pi(\lambda + 1)\,\mathcal{S} = 2 \sin u \cos u = \sin 2C$, for
+$C \in [0,\pi/2]$. The value is not zero on this side: it vanishes only at
+the endpoints $(\pi, 0, 0)$ and $(\pi/2, 0, \pi/2)$, and reaches~$1$ at
+$C = \pi/4$.
+\item \emph{On the side $C = 0$.} By exchanging $B$ and~$C$,
+$\pi(\lambda + 1)\,\mathcal{S} = \sin 2B$, for $B \in [0,\pi/2]$.
+\end{itemize}
+On the boundary of the study domain, $\mathcal{S}$ therefore vanishes only at
+the vertex $A = \pi$ and at the two degenerate triangles
+$(\pi/2, 0, \pi/2)$ and $(\pi/2, \pi/2, 0)$.
+
+For the sections through the two maxima, the acute and the obtuse triangles are separated, and for each the maximum lying there is taken as the centre of a pencil of vertical planes (Figure~\ref{fig:S-pencils}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_pencils.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_pencils.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_pencils.pdf} not yet generated.}}%
+}
+\caption{The two pencils seen from above, in the $(A,B)$-plane: traces of the vertical planes through the equilateral triangle $(\pi/3, \pi/3)$ for the acute triangles (blue), and through $(2\pi/3, \pi/6)$ for the obtuse triangles (orange). The dashed line is the fold $A = \pi/2$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_pencils.ipynb}{open in Colab}.}
+\label{fig:S-pencils}
+\end{figure}
+
+\paragraph{Pencil of acute triangles, around the equilateral triangle.}
+The acute triangles of the study domain ($A \le \pi/2$) form the triangle with
+vertices $(\pi/3, \pi/3)$, $(\pi/2, 0)$ and $(\pi/2, \pi/2)$ in the
+$(A,B)$-plane. They are swept by the vertical planes containing the vertical
+axis through the equilateral triangle, a maximum of Subsection~2.6: for an
+angle~$\theta$,
+\[
+A = \tfrac{\pi}{3} + r\cos\theta, \qquad
+B = \tfrac{\pi}{3} + r\sin\theta, \qquad
+C = \tfrac{\pi}{3} - r(\cos\theta + \sin\theta),
+\qquad 0 \le r \le r_\perp = \frac{\pi}{6\cos\theta} ,
+\]
+with $\theta \in [-\arctan 2,\ \pi/4]$; the extreme values correspond to the
+lines $A = C$ and $A = B$, and each section stops at the fold $A = \pi/2$,
+reached at $r = r_\perp$. Along the section,
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+2 \sin\bigl(\tfrac{\pi}{3} + r\cos\theta\bigr)
+  \sin\bigl(\tfrac{\pi}{3} + r\sin\theta\bigr)
+  \sin\bigl(\tfrac{\pi}{3} - r(\cos\theta + \sin\theta)\bigr),
+\]
+and, near the equilateral triangle,
+\[
+\pi(\lambda + 1)\,\mathcal{S}
+= \frac{3\sqrt3}{4} - \frac{\sqrt3}{2}\,(2 + \sin 2\theta)\, r^2 + O(r^3):
+\]
+the derivative at $r = 0$ vanishes, and the coefficient of~$r^2$ is strictly
+negative in every direction (Figure~\ref{fig:S-rays-equilateral}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_equilateral.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_equilateral.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_equilateral.pdf} not yet generated.}}%
+}
+\caption{Sections of $\pi(\lambda + 1)\,\mathcal{S}$ in the acute triangles, along the vertical planes through the equilateral triangle, for $\theta = -\arctan 2$, $-\arctan(1/2)$, $0$, $\pi/4$, as functions of~$r \in [0, r_\perp]$, up to the fold $A = \pi/2$. The dotted horizontal line is the maximum $3\sqrt3/4$. The value of~$\lambda$ plays no role. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_equilateral.ipynb}{open in Colab}.}
+\label{fig:S-rays-equilateral}
+\end{figure}
+
+\paragraph{Pencil of obtuse triangles, around $(2\pi/3, \pi/6)$.}
+The obtuse triangles of the study domain ($A \ge \pi/2$) form the triangle
+with vertices $(\pi/2, 0)$, $(\pi, 0)$ and $(\pi/2, \pi/2)$. They are swept
+by the vertical planes containing the vertical axis through the triangle
+$(2\pi/3, \pi/6, \pi/6)$, the other maximum:
+\[
+A = \tfrac{2\pi}{3} + r\cos\theta, \qquad
+B = \tfrac{\pi}{6} + r\sin\theta, \qquad
+C = \tfrac{\pi}{6} - r(\cos\theta + \sin\theta),
+\qquad 0 \le r \le r_{\max} .
+\]
+This point is interior to the obtuse zone: $\theta$ makes a full turn, and
+the section stops at the first boundary met, the fold $A = \pi/2$, the side
+$B = 0$ or the side $C = 0$, that is
+\[
+r_{\max} = \frac{\pi}{6\max\bigl(-\cos\theta,\ -\sin\theta,\ \cos\theta + \sin\theta\bigr)} .
+\]
+Along the section,
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+2 \sin\bigl(\tfrac{2\pi}{3} + r\cos\theta\bigr)
+  \cos\bigl(\tfrac{\pi}{6} + r\sin\theta\bigr)
+  \cos\bigl(\tfrac{\pi}{6} - r(\cos\theta + \sin\theta)\bigr),
+\]
+and the expansion near the centre is the same as for the pencil of acute
+triangles:
+\[
+\pi(\lambda + 1)\,\mathcal{S}
+= \frac{3\sqrt3}{4} - \frac{\sqrt3}{2}\,(2 + \sin 2\theta)\, r^2 + O(r^3)
+\]
+(Figure~\ref{fig:S-rays-obtuse}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_obtuse.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_obtuse.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_obtuse.pdf} not yet generated.}}%
+}
+\caption{Sections of $\pi(\lambda + 1)\,\mathcal{S}$ in the obtuse triangles, along the vertical planes through the triangle $(2\pi/3, \pi/6, \pi/6)$, for $\theta = 0$, $\pi/4$, $3\pi/4$, $5\pi/4$, as functions of~$r \in [0, r_{\max}]$. The dotted horizontal line is the maximum $3\sqrt3/4$. The value of~$\lambda$ plays no role. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_obtuse.ipynb}{open in Colab}.}
+\label{fig:S-rays-obtuse}
+\end{figure}
+
+\paragraph{Link between the two pencils.}
+In the coordinates $(A,B)$, the map~$\Phi$ of Subsection~2.2 reads
+$(A,B) \mapsto (\pi - A,\ A + B - \pi/2)$. It is affine, maps the equilateral
+triangle to $(2\pi/3, \pi/6)$, and each line through the one to a line
+through the other, preserving~$\mathcal{S}$. The acute section of
+angle~$\theta$ is thus mapped to the obtuse section of direction
+$(-\cos\theta,\ \cos\theta + \sin\theta)$, travelled with
+$r' = \rho(\theta)\, r$, where
+$\rho(\theta) = \sqrt{1 + \cos^2\theta + \sin 2\theta}$; the two sections have
+the same profile. These images fill the triangle with vertices
+$(2\pi/3, \pi/6)$, $(\pi/2, 0)$ and $(\pi/2, \pi/2)$, that is the directions
+$\theta' \in [\pi - \arctan 2,\ 5\pi/4]$ of the obtuse pencil. The other
+obtuse sections cross the obtuse triangles with $A - C > \pi/2$ or
+$A - B > \pi/2$, which have no acute counterpart in the study domain
+(Subsection~2.2).
+
+\subsection{Critical points and local maxima}
+
+By Subsection~2.3, it is enough to study $\pi(\lambda + 1)\,\mathcal{S}$,
+viewed as a function of $(A,B)$ with $C = \pi - A - B$. By Subsection~2.4, it
+is of class~$C^\infty$ in the interior of the study domain, on either side of
+the line $A = \pi/2$.
+
+\paragraph{Acute triangles.}
+For $A < \pi/2$, $\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \sin B \sin C$.
+Differentiating, with $\partial C/\partial A = \partial C/\partial B = -1$,
+\[
+\partial_A\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\sin B\,\bigl(\cos A \sin C - \sin A \cos C\bigr) = 2\sin B \sin(C - A),
+\]
+\[
+\partial_B\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = 2\sin A \sin(C - B).
+\]
+Since $\sin A > 0$, $\sin B > 0$ and $\lvert C - A \rvert, \lvert C - B \rvert < \pi$,
+the gradient vanishes if and only if $A = B = C$: the only critical point is
+the equilateral triangle, where $\pi(\lambda + 1)\,\mathcal{S} = 3\sqrt3/4$.
+By the expansion of Subsection~2.5, it is a strict local maximum. It is also
+the maximum of $2\sin A \sin B \sin C$ over all triangles: the function
+$\ln \sin$ is strictly concave on $\left]0,\pi\right[$, so
+\[
+\sin A \sin B \sin C \le \sin^3\!\Bigl(\frac{A + B + C}{3}\Bigr)
+= \Bigl(\frac{\sqrt3}{2}\Bigr)^{3},
+\]
+with equality if and only if $A = B = C$.
+
+\paragraph{Obtuse triangles.}
+For $A > \pi/2$, $\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \cos B \cos C$, and
+\[
+\partial_A\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\cos B\,\bigl(\cos A \cos C + \sin A \sin C\bigr) = 2\cos B \cos(A - C),
+\]
+\[
+\partial_B\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\sin A\,\bigl(\cos B \sin C - \sin B \cos C\bigr) = 2\sin A \sin(C - B).
+\]
+Since $\cos B > 0$, $\sin A > 0$ and $0 < A - C < \pi$, the gradient vanishes
+if and only if $A - C = \pi/2$ and $B = C$, that is for the triangle
+$(2\pi/3, \pi/6, \pi/6)$, image of the equilateral triangle under~$\Phi$
+(Subsection~2.2). The value there is again $3\sqrt3/4$. The map~$\Phi$ is
+affine in the angles and preserves $\mathcal{S}$; it maps a neighbourhood of
+the equilateral triangle onto a neighbourhood of $(2\pi/3, \pi/6, \pi/6)$,
+which is therefore also a strict local maximum. For every triangle~$T$ obtuse
+at~$A$, $\Phi(T)$ is acute, and
+$\pi(\lambda + 1)\,\mathcal{S}(T) = \pi(\lambda + 1)\,\mathcal{S}\bigl(\Phi(T)\bigr)
+\le 3\sqrt3/4$, with equality if and only if $\Phi(T)$ is equilateral.
+
+\paragraph{The fold.}
+At an interior point of the line $A = \pi/2$, the restriction to the lines
+$B = \text{constant}$ has a strict local minimum (Subsection~2.4), so this
+point is not a local maximum. The restriction to the line itself,
+$B \mapsto \sin 2B$, has a non-zero derivative if $B \neq \pi/4$, and a
+maximum at $B = \pi/4$: no point of the fold is a local minimum either.
+
+\paragraph{Conclusion.}
+In the interior of the study domain, $\pi(\lambda + 1)\,\mathcal{S}$ has
+exactly two critical points, the equilateral triangle and the triangle
+$(2\pi/3, \pi/6, \pi/6)$, and no other local extremum. Both are strict
+maxima, with the same value, which is the maximum over the whole domain:
+\[
+\max \mathcal{S}(\cdot,\lambda) = \frac{3\sqrt3}{4\pi(\lambda + 1)} .
+\]
+On the boundary, the values are at most~$1 < 3\sqrt3/4$ (Subsection~2.5).
+The minimum, $0$, is attained only on the boundary, at the three degenerate
+triangles $(\pi, 0, 0)$, $(\pi/2, 0, \pi/2)$ and $(\pi/2, \pi/2, 0)$: in the
+interior, the terms $\lvert\sin 2B\rvert$ and $\lvert\sin 2C\rvert$ are
+strictly positive.
+
+
+\subsection{Level curves}
+
+By Subsection~2.3, the level curve $\mathcal{S}(\cdot,\lambda) = c$ is the
+level curve $\pi(\lambda + 1)\,\mathcal{S} = k$ with
+$k = \pi(\lambda + 1)\, c$; it does not depend on~$\lambda$ once $k$ is
+fixed. By Subsection~2.6, $k$ ranges over $[0,\ 3\sqrt3/4]$.
+
+\paragraph{A suitable expression.}
+Let $d = B - C$, so that $B = (\pi - A + d)/2$ and $C = (\pi - A - d)/2$.
+Since $2\sin B \sin C = \cos d + \cos A$ and
+$2\cos B \cos C = \cos d - \cos A$, the two expressions of Subsection~1.3
+read, on the study domain,
+\[
+\pi(\lambda + 1)\,\mathcal{S} = \sin A\,\bigl(\cos d + \lvert \cos A \rvert\bigr),
+\]
+the absolute value combining the acute case ($\cos A \ge 0$) and the obtuse
+case ($\cos A \le 0$). In the coordinates $(A,d)$, the study domain is
+defined by $\lvert d \rvert \le 3A - \pi$ (condition $A \ge B$ and $A \ge C$)
+and $\lvert d \rvert \le \pi - A$ (condition $B, C \ge 0$); the first
+condition is the stronger one if $A \le \pi/2$, the second if $A \ge \pi/2$.
+
+\paragraph{Equation and parametrisation.}
+The level curve~$k$ has equation
+\[
+\cos d = \frac{k}{\sin A} - \lvert \cos A \rvert .
+\]
+It is therefore parametrised by the angle~$A$: for each
+$A \in \left]0,\pi\right[$, it contains the points
+\[
+d = \pm \arccos\Bigl(\frac{k}{\sin A} - \lvert \cos A \rvert\Bigr),
+\]
+when this number exists and satisfies both conditions of the domain.
+Returning to the constant~$c$ of the equation $\mathcal{S}(T,\lambda) = c$,
+the triangles of the level curve are therefore
+\[
+B = \frac{1}{2}\left(\pi - A \pm \arccos\Bigl(\frac{\pi(\lambda + 1)\, c}{\sin A}
+- \lvert \cos A \rvert\Bigr)\right),
+\qquad C = \pi - A - B .
+\] The
+number $k/\sin A - \lvert \cos A \rvert$ is at most~$1$ if and only if
+\[
+k \le \sin A\,\bigl(1 + \lvert \cos A \rvert\bigr),
+\]
+the right-hand side being the value on the line of isosceles triangles
+$d = 0$. Changing $d$ into~$-d$ is the exchange of $B$ and~$C$: each level
+curve is symmetric with respect to the line $d = 0$ (Subsection~2.1).
+
+\paragraph{The correspondence~$\Phi$ in these coordinates.}
+The triangle $\Phi(ABC)$ has angles $(\pi - A,\ \pi/2 - C,\ \pi/2 - B)$, so
+$A' = \pi - A$ and $d' = (\pi/2 - C) - (\pi/2 - B) = d$. In the coordinates
+$(A,d)$, $\Phi$ is the reflection $A \mapsto \pi - A$, which preserves
+$\sin A$ and $\lvert \cos A \rvert$, which gives back
+$\mathcal{S} \circ \Phi = \mathcal{S}$. It maps the acute part of each level
+curve into its obtuse part: the condition $\lvert d \rvert \le 3A - \pi$
+becomes $\lvert d \rvert \le 2\pi - 3A'$, stronger than
+$\lvert d \rvert \le \pi - A'$ for $A' \ge \pi/2$.
+
+\paragraph{Particular intersections.}
+\begin{itemize}
+\item \emph{The fold $A = \pi/2$.} The equation becomes $\cos d = k$: the
+level curve~$k$ meets the fold at $d = \pm\arccos k$ if $k \le 1$, and does
+not meet it if $k > 1$.
+\item \emph{The sides $B = 0$ and $C = 0$.} The values there are $\sin 2C$
+and $\sin 2B$, at most~$1$ (Subsection~2.5): the level curves $k > 1$ do not
+meet them.
+\item \emph{The extreme levels.} For $k = 3\sqrt3/4$, the curve reduces to
+the two maxima, $(A,d) = (\pi/3, 0)$ and $(2\pi/3, 0)$. For $k = 0$, it
+reduces to the three boundary points where $\mathcal{S}$ vanishes.
+\end{itemize}
+For $1 < k < 3\sqrt3/4$, the level curve~$k$ is therefore made of a part in
+the acute triangles and a part in the obtuse triangles, separated by the
+fold (Figure~\ref{fig:S-level-curves}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_level_curves.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_level_curves.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_level\_curves.pdf} not yet generated.}}%
+}
+\caption{Level curves $\pi(\lambda + 1)\,\mathcal{S} = k$ on the study domain, in coordinates $(A,B)$, for $k = 0.2$, $0.4$, $0.6$, $0.8$, $1$, $1.1$, $1.2$, $1.27$, drawn from their parametrisation by~$A$. The dashed line is the fold $A = \pi/2$, the dotted line that of the isosceles triangles $B = C$; the two black dots are the maxima. The value of~$\lambda$ plays no role. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_level_curves.ipynb}{open in Colab}.}
+\label{fig:S-level-curves}
+\end{figure}
+
+\printeditnotes
+
+\clearpage
+\tableofcontents
+
+\end{document}

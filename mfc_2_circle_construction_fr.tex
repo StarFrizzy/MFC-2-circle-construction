@@ -1,0 +1,861 @@
+% ==========================================================
+% Version française du document 2.
+% La version de référence est mfc_2_circle_construction.tex (anglais).
+% ==========================================================
+\documentclass[10pt]{article}
+\input{mfc_preamble}
+
+% ---------- Adaptations françaises (sans babel) ----------
+\renewcommand{\mfgtitle}{Une famille de fonctionnelles à un paramètre\\
+sur les formes de triangles}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\mfgwiplabel}{Travail en cours}
+
+\mfgsubtitle{La construction circulaire}
+
+% First-level sections start on a new page (this document only)
+\AddToHook{cmd/section/before}{\clearpage}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce document est consacré à la construction circulaire, la plus simple des
+constructions du socle géométrique introduit dans le document précédent. Le
+centre~$O$ est le centre du cercle circonscrit au triangle, les points
+associés aux paires de sommets sont tous égaux à~$O$, et les formes sont les
+disques de centre~$O$ passant par les points $A'$, $B'$, $C'$. Nous décrivons
+d'abord cette construction, et calculons explicitement ses couronnes, ses
+aires radiales et la fonctionnelle associée, notée~$\mathcal{S}$. Nous menons ensuite une étude
+complète de cette fonctionnelle~: ses symétries et le domaine d'étude qui en
+résulte, la correspondance entre triangles aigus et obtus qui la conserve, sa
+dépendance en le paramètre~$\lambda$, sa régularité, ses expressions le long
+de sections particulières, qui donnent aussi son comportement au bord du
+domaine, ses points critiques et ses maxima locaux, et ses courbes de niveau.
+\end{abstract}
+
+\clearpage
+
+\section{La construction circulaire}
+
+\subsection{Définition de la construction}
+
+La construction circulaire est définie par les deux règles suivantes.
+\begin{itemize}
+\item La règle~$f$ est $f(Y,Z,O) = O$~; ainsi $A_0 = B_0 = C_0 = O$.
+\item La règle~$K$ est la suivante~: $K_{O,f}(X;Y,Z)(\lambda)$ est le disque
+de centre~$O$ dont le bord passe par $X' = O + \lambda(X - O)$. Le point~$O$
+étant le centre du cercle de rayon~$1$ circonscrit au triangle, ce disque a
+pour rayon~$\lambda$.
+\end{itemize}
+En particulier, $K_A(\lambda) = K_B(\lambda) = K_C(\lambda)$.
+
+On note $\mathcal{S}(T,\lambda)$ la fonctionnelle $\mathcal{F}(T,\lambda)$ de la
+construction circulaire, et $\mathcal{S}_A$, $\mathcal{S}_B$, $\mathcal{S}_C$ ses
+contributions $\mathcal{F}_A$, $\mathcal{F}_B$, $\mathcal{F}_C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_circle_construction.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_circle_construction.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_circle\_construction.pdf} non encore générée.}}%
+}
+\caption{Construction circulaire pour $\lambda = 1{,}4$. Les points $A_0$, $B_0$, $C_0$ sont confondus avec~$O$~; la forme $K_A(1)$ est le disque limité par le cercle circonscrit, et $K_A(1{,}4)$ est le disque de centre~$O$ dont le bord passe par~$A'$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_circle_construction.ipynb}{open in Colab}.}
+\label{fig:circle-construction}
+\end{figure}
+
+
+\subsection{Couronnes et aires radiales}
+
+Comme $K_A(\lambda) = K_B(\lambda) = K_C(\lambda)$ est le disque de
+centre~$O$ et de rayon~$\lambda$, les trois couronnes sont égales~:
+\[
+\mathcal{C}_A(\lambda) = \mathcal{C}_B(\lambda) = \mathcal{C}_C(\lambda)
+= \pi\lambda^2 - \pi = \pi(\lambda^2 - 1).
+\]
+
+Pour l'aire radiale au sommet~$A$, on a $OA = OC = 1$, et la distance de~$C$
+à la droite~$(OA)$ est $CH = \bigl|\sin \widehat{AOC}\bigr|$, où
+$\widehat{AOC} \in [0,\pi]$ désigne l'angle entre les demi-droites $[OA)$ et
+$[OC)$. Ainsi
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\bigl|\sin \widehat{AOC}\bigr| .
+\]
+D'après le théorème de l'angle inscrit, $\widehat{AOC} = 2B$ si
+$B \le \pi/2$, et $\widehat{AOC} = 2\pi - 2B$ si $B \ge \pi/2$. Dans les deux
+cas $\bigl|\sin \widehat{AOC}\bigr| = \lvert \sin 2B \rvert$, et par
+permutation circulaire
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2B \rvert, \qquad
+\mathcal{A}_B(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2C \rvert, \qquad
+\mathcal{A}_C(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2A \rvert .
+\]
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_circle_crown_radial.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_circle_crown_radial.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_circle\_crown\_radial.pdf} non encore générée.}}%
+}
+\caption{La même configuration qu'à la figure~\ref{fig:circle-construction}, avec la couronne $\mathcal{C}_A(1{,}4)$ et le triangle $AA'C$, d'aire $\mathcal{A}_A(1{,}4)$, mis en évidence. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_circle_crown_radial.ipynb}{open in Colab}.}
+\label{fig:circle-crown-radial}
+\end{figure}
+
+
+\subsection{La fonctionnelle}
+
+Soit $\lambda > 1$. D'après la sous-section précédente,
+$\mathcal{A}_A(\lambda) = \tfrac{1}{2}(\lambda - 1)\lvert \sin 2B \rvert$ et
+$\mathcal{C}_A(\lambda) = \pi(\lambda^2 - 1) = \pi(\lambda - 1)(\lambda + 1)$,
+avec $\lambda - 1 > 0$. Ainsi
+\[
+\mathcal{S}_A(T,\lambda)
+= \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+= \frac{\tfrac{1}{2}(\lambda - 1)\lvert \sin 2B \rvert}{\pi(\lambda - 1)(\lambda + 1)}
+= \frac{\lvert \sin 2B \rvert}{2\pi(\lambda + 1)} .
+\]
+Par permutation circulaire,
+$\mathcal{S}_B(T,\lambda) = \lvert \sin 2C \rvert / \bigl(2\pi(\lambda + 1)\bigr)$
+et
+$\mathcal{S}_C(T,\lambda) = \lvert \sin 2A \rvert / \bigl(2\pi(\lambda + 1)\bigr)$,
+de sorte que
+\[
+\boxed{\;
+\mathcal{S}(T,\lambda)
+= \mathcal{S}_A + \mathcal{S}_B + \mathcal{S}_C
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}
+       {2\pi(\lambda + 1)}
+\;}
+\]
+
+\paragraph{Expression en fonction de l'aire du triangle.}
+Comme $A + B + C = \pi$, au plus un angle du triangle est supérieur ou égal
+à~$\pi/2$. On établit d'abord deux identités.
+
+\emph{Aire du triangle.} Le rayon du cercle circonscrit valant~$1$, la loi
+des sinus donne $BC = 2\sin A$ et $CA = 2\sin B$. Ainsi
+\[
+\operatorname{Aire}(ABC) = \tfrac{1}{2}\, BC \cdot CA \cdot \sin C
+= 2 \sin A \sin B \sin C .
+\]
+
+\emph{Une identité trigonométrique.} En utilisant $\sin(A + B) = \sin C$ et
+$\cos(A + B) = -\cos C$,
+\begin{align*}
+\sin 2A + \sin 2B &= 2 \sin(A + B) \cos(A - B) = 2 \sin C \cos(A - B), \\
+\sin 2C &= 2 \sin C \cos C = -2 \sin C \cos(A + B),
+\end{align*}
+d'où
+\[
+\sin 2A + \sin 2B + \sin 2C
+= 2 \sin C \bigl(\cos(A - B) - \cos(A + B)\bigr)
+= 4 \sin A \sin B \sin C .
+\]
+
+\emph{Triangle non obtus.} Si $A, B, C \le \pi/2$, alors
+$2A, 2B, 2C \in \left]0, \pi\right]$, donc les trois sinus $\sin 2A$,
+$\sin 2B$, $\sin 2C$ sont positifs ou nuls et les valeurs absolues peuvent
+être retirées~:
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)
+= \tfrac{1}{2}\,(\sin 2A + \sin 2B + \sin 2C)
+= 2 \sin A \sin B \sin C ,
+\]
+c'est-à-dire
+\[
+\boxed{\;\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = \operatorname{Aire}(ABC)\;}
+\]
+
+\emph{Triangle obtus en~$A$.} Si $A > \pi/2$, alors $B, C < \pi/2$, donc
+$\sin 2B > 0$, $\sin 2C > 0$ et $\sin 2A < 0$. Ainsi
+\[
+\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert
+= (\sin 2A + \sin 2B + \sin 2C) - 2 \sin 2A
+= 4 \sin A \sin B \sin C - 4 \sin A \cos A .
+\]
+Comme $\cos A = -\cos(B + C) = \sin B \sin C - \cos B \cos C$, cette somme
+vaut $4 \sin A \cos B \cos C$, et donc, puisque $\sin B > 0$ et
+$\sin C > 0$,
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = 2 \sin A \cos B \cos C ,
+\]
+c'est-à-dire
+\[
+\boxed{\;\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) = \operatorname{Aire}(ABC)\, \cot B \cot C\;}
+\]
+Les cas d'un triangle obtus en~$B$ ou en~$C$ s'en déduisent par permutation
+circulaire. Pour un triangle rectangle en~$A$, les deux expressions
+coïncident, puisque $B + C = \pi/2$ donne $\cot B \cot C = 1$.\editnote{Représentation en coordonnées barycentriques (ternaire)~: plus lisible que les coordonnées $(A,B)$ (symétries et maxima visibles directement). À maîtriser, puis décider quelle représentation prendre par défaut, coordonnées $(A,B)$ ou barycentriques, pour la suite des documents.}
+
+Comme $\pi(\lambda + 1) > 0$ ne dépend pas de~$T$, le graphe de
+$\pi(\lambda + 1)\,\mathcal{S}$ a la même forme que celui de~$\mathcal{S}$
+pour tout $\lambda > 1$. La figure~\ref{fig:S-3d-chambers} le montre sur le
+domaine d'étude.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_3d_chambers.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_3d_chambers.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_S\_3d\_chambers.pdf} non encore générée.}}%
+}
+\caption{Graphe de $\pi(\lambda + 1)\,\mathcal{S} = \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)$ sur le domaine d'étude $A \ge B \ge C$, $A \ge C \ge B$, en coordonnées $(A,B)$. Au-dessus des triangles aigus la surface est bleue, au-dessus des triangles obtus elle est orange~; dans le plan de base, les triangles rectangles $A = \pi/2$ sont sur la ligne rouge foncé. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_3d_chambers.ipynb}{open in Colab}.}
+\label{fig:S-3d-chambers}
+\end{figure}
+
+\begin{qabox}{À quoi ressemble le graphe sur tout le domaine~?}
+L'expression de~$\mathcal{S}$ est inchangée par toute permutation des
+angles $A$, $B$, $C$. Sur tout le domaine~$\mathcal{D}$, le graphe est donc
+formé de copies du graphe sur le domaine d'étude, échangées par les
+symétries par rapport aux droites des triangles isocèles
+(figure~\ref{fig:S-3d-domain}). Les triangles aigus sont au-dessus du
+triangle de sommets $(\pi/2,0)$, $(\pi/2,\pi/2)$, $(0,\pi/2)$, et les
+triangles obtus au-dessus des trois coins de~$\mathcal{D}$.
+
+\begin{center}
+\IfFileExists{figures/questions/fig_S_3d_domain.pdf}{%
+  \includegraphics[width=0.75\linewidth]{questions/fig_S_3d_domain.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_S\_3d\_domain.pdf} non encore générée.}}%
+}
+\captionof{figure}{Graphe de $\pi(\lambda + 1)\,\mathcal{S}$ sur tout le domaine~$\mathcal{D}$, avec les mêmes couleurs qu'à la figure~\ref{fig:S-3d-chambers}~; les limites des six chambres de Weyl sont en pointillés dans le plan de base. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/questions/fig_S_3d_domain.ipynb}{open in Colab}.}
+\label{fig:S-3d-domain}
+\end{center}
+\end{qabox}
+
+
+
+\section{Étude de la fonctionnelle}
+
+\subsection{Symétries et domaine d'étude}
+
+L'expression
+\[
+\mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}
+       {2\pi(\lambda + 1)}
+\]
+ne change pas quand on permute de façon quelconque les angles $A$, $B$, $C$.
+Elle ne change donc ni par une permutation circulaire des noms des sommets,
+ce qui vaut pour toute construction (document~0), ni par l'échange de deux
+sommets. Un triangle~$T$ et son image~$\overline{T}$ par une réflexion ont
+les mêmes angles~; avec les notations du paragraphe «~Sens de parcours~» du
+document~0, la fonctionnelle obtenue avec l'ordre de parcours inverse vérifie
+donc
+\[
+\mathcal{S}_-(T) = \mathcal{S}(\overline{T}) = \mathcal{S}(T).
+\]
+
+Le domaine d'étude est celui du document~0, formé des deux chambres
+$A \ge B \ge C$ et $A \ge C \ge B$. L'échange de $B$ et de~$C$ envoie le
+point $(A,B)$ de la première chambre sur le point $(A, \pi - A - B)$ de la
+seconde, son symétrique par rapport à la droite $B = C$, d'équation
+$A + 2B = \pi$. Comme
+\[
+\mathcal{S}(A, B) = \mathcal{S}(A, \pi - A - B),
+\]
+le graphe de~$\mathcal{S}$ sur le domaine d'étude est symétrique par rapport
+au plan vertical qui contient cette droite (figure~\ref{fig:S-3d-chambers}),
+et $\mathcal{S}$ est connue sur tout le domaine d'étude dès qu'elle l'est sur
+la chambre $A \ge B \ge C$. Nous gardons cependant les deux chambres, pour
+rester dans le cadre du document~0.
+
+\begin{qabox}{Que valent $\mathcal{S}_{\mathrm{s}}$ et $\mathcal{S}_{\mathrm{a}}$~?}
+Les fonctionnelles symétrique et antisymétrique du document~0 sont ici
+\[
+\mathcal{S}_{\mathrm{s}} = \tfrac{1}{2}\,(\mathcal{S} + \mathcal{S}_-),
+\qquad
+\mathcal{S}_{\mathrm{a}} = \tfrac{1}{2}\,(\mathcal{S} - \mathcal{S}_-).
+\]
+Comme $\mathcal{S}_- = \mathcal{S}$, on a
+\[
+\mathcal{S}_{\mathrm{s}} = \mathcal{S},
+\qquad
+\mathcal{S}_{\mathrm{a}} = 0.
+\]
+Pour tout point~$P$ de la chambre $A \ge B \ge C$, de point
+miroir~$\overline{P}$ dans la chambre $A \ge C \ge B$, les relations
+$\mathcal{S}(P) = \mathcal{S}_{\mathrm{s}}(P) + \mathcal{S}_{\mathrm{a}}(P)$ et
+$\mathcal{S}(\overline{P}) = \mathcal{S}_{\mathrm{s}}(P) - \mathcal{S}_{\mathrm{a}}(P)$
+du document~0 donnent $\mathcal{S}(P) = \mathcal{S}(\overline{P})$.
+\end{qabox}
+
+\subsection{Correspondance entre triangles aigus et obtus}
+
+\paragraph{Définition.}
+Soit $ABC$ un triangle dont les angles $B$ et~$C$ sont aigus, ce qui est le
+cas de tout triangle du domaine d'étude, et soit~$H$ son orthocentre. On
+note
+\[
+\Phi(ABC) = HBC
+\]
+le triangle obtenu en remplaçant le sommet~$A$ par~$H$. Cette définition ne
+fait intervenir aucune construction.
+
+\paragraph{Angles de $HBC$.}
+Les angles $C$ et~$B$ étant aigus, les pieds des hauteurs issues de~$B$ et
+de~$C$ sont sur les demi-droites $[CA)$ et~$[BA)$. Les demi-droites issues
+de~$B$ et de~$C$ qui portent ces hauteurs sont donc du même côté de~$(BC)$
+que~$A$, et font avec~$[BC]$ les angles $\pi/2 - C$ en~$B$ et $\pi/2 - B$
+en~$C$, d'après les triangles rectangles formés avec les pieds. La somme de
+ces deux angles vaut $\pi - (B + C) = A < \pi$~: les deux demi-droites se
+coupent, en~$H$, et l'angle en~$H$ du triangle~$HBC$ vaut
+$\pi - (\pi/2 - C) - (\pi/2 - B) = B + C = \pi - A$. Les angles
+de~$HBC$, dans l'ordre des sommets $H$, $B$, $C$, sont donc
+\[
+(\pi - A,\ \pi/2 - C,\ \pi/2 - B).
+\]
+
+\paragraph{Propriétés.}
+\begin{enumerate}
+\item On a $\pi - A > \pi/2$ si et seulement si $A < \pi/2$~: si $ABC$ est
+aigu, $HBC$ est obtus en~$H$, et si $ABC$ est obtus en~$A$, $HBC$ est aigu.
+Si $ABC$ est rectangle en~$A$, alors $H = A$ et $HBC = ABC$.
+\item Les angles en $B$ et en~$C$ de~$HBC$ sont aigus, donc $\Phi(HBC)$ est
+défini. Comme $(AH) \perp (BC)$, $(BA) \perp (CH)$ et $(CA) \perp (BH)$, le
+point~$A$ est l'orthocentre de~$HBC$, et $\Phi(HBC) = ABC$~: $\Phi$ est une
+involution.
+\item Les angles de $HBC$ vérifient
+$\lvert \sin 2(\pi - A) \rvert = \lvert \sin 2A \rvert$,
+$\lvert \sin (\pi - 2C) \rvert = \lvert \sin 2C \rvert$ et
+$\lvert \sin (\pi - 2B) \rvert = \lvert \sin 2B \rvert$. D'après la
+sous-section précédente, $\mathcal{S}$ ne dépend pas de l'ordre des angles,
+donc
+\[
+\boxed{\;\mathcal{S}\bigl(\Phi(T),\lambda\bigr) = \mathcal{S}(T,\lambda)\;}
+\]
+pour tout triangle~$T$ du domaine d'étude et tout $\lambda > 1$.
+\end{enumerate}
+
+\paragraph{Position dans le domaine d'étude.}
+Le plus grand angle de~$HBC$ n'est pas toujours celui de~$H$. Pour que $HBC$
+soit dans le domaine d'étude tel qu'il est nommé, il faut
+$\pi - A \ge \pi/2 - C$ et $\pi - A \ge \pi/2 - B$, c'est-à-dire
+$A - C \le \pi/2$ et $A - B \le \pi/2$. Ces conditions sont vérifiées si
+$ABC$ est aigu. Si $ABC$ est obtus, elles peuvent ne pas l'être~: pour
+$ABC = (170^\circ, 5^\circ, 5^\circ)$, on obtient
+$HBC = (10^\circ, 85^\circ, 85^\circ)$. Il faut alors renommer les sommets
+de~$HBC$ pour le placer dans le domaine d'étude, ce qui ne change pas la
+valeur de~$\mathcal{S}$.
+
+\paragraph{Conséquence.}
+Toute valeur prise par~$\mathcal{S}$ sur un triangle obtus est prise sur un
+triangle aigu, et inversement~: $\mathcal{S}$ ne distingue pas un triangle
+aigu de son correspondant obtus. Par exemple, le triangle équilatéral a pour
+correspondant le triangle $(2\pi/3, \pi/6, \pi/6)$.
+
+L'égalité $\mathcal{S} \circ \Phi = \mathcal{S}$ est propre à la construction
+circulaire~: elle n'est pas vraie pour une construction quelconque, ni même
+pour la limite de toute construction quand $\lambda \to +\infty$
+(document~4).
+
+\subsection{Dépendance en \texorpdfstring{$\lambda$}{lambda}}
+
+D'après la sous-section~1.3,
+\[
+\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)
+= \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)
+\]
+ne dépend pas de~$\lambda$~: le paramètre n'intervient que par le facteur
+$1/\bigl(\pi(\lambda + 1)\bigr)$, qui ne dépend pas du triangle. Il en
+résulte les propriétés suivantes.
+
+\begin{enumerate}
+\item \emph{Rapports.} Pour deux triangles $T$ et~$T'$ avec
+$\mathcal{S}(T',\lambda) \neq 0$, le rapport
+$\mathcal{S}(T,\lambda)/\mathcal{S}(T',\lambda)$ ne dépend pas de~$\lambda$.
+Les points critiques, les maxima et les courbes de niveau de
+$T \mapsto \mathcal{S}(T,\lambda)$ sont ceux de
+$T \mapsto \pi(\lambda + 1)\, \mathcal{S}(T,\lambda)$, pour tout
+$\lambda > 1$~; ils sont étudiés sur $\pi(\lambda + 1)\, \mathcal{S}$ dans la
+suite.
+\item \emph{Variation en~$\lambda$.} Pour un triangle~$T$ fixé,
+\[
+\frac{\partial \mathcal{S}}{\partial \lambda}(T,\lambda)
+= -\,\frac{\pi(\lambda + 1)\, \mathcal{S}(T,\lambda)}{\pi(\lambda + 1)^2} ,
+\]
+donc $\lambda \mapsto \mathcal{S}(T,\lambda)$ est strictement décroissante
+sur $\left]1,+\infty\right[$ si $\pi(\lambda + 1)\, \mathcal{S}(T,\lambda) > 0$,
+et identiquement nulle sinon.
+\item \emph{Limite en $\lambda = 1$.} Pour $\lambda = 1$, la couronne et
+l'aire radiale sont nulles, et $\mathcal{S}$ n'est pas définie par le
+rapport. L'expression a pourtant une limite~:
+\[
+\lim_{\lambda \to 1^+} \mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{4\pi} .
+\]
+\item \emph{Comportement quand $\lambda \to +\infty$.} On a
+$\mathcal{S}(T,\lambda) \to 0$, et
+\[
+\lim_{\lambda \to +\infty} \lambda\, \mathcal{S}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{2\pi} ,
+\]
+la limite qui sert de référence au document~4.
+\end{enumerate}
+
+\subsection{Régularité}
+
+Dans cette sous-section, $\pi(\lambda + 1)\,\mathcal{S}$ est vue comme une
+fonction des angles $(A,B)$ sur le domaine~$\mathcal{D}$, avec
+$C = \pi - A - B$. Comme $\sin 2C = -\sin 2(A + B)$,
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A,B)
+= \tfrac{1}{2}\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert
++ \lvert \sin 2(A + B) \rvert\bigr).
+\]
+
+\paragraph{Continuité.}
+C'est une somme de fonctions continues~: $\pi(\lambda + 1)\,\mathcal{S}$ est
+continue sur tout~$\mathcal{D}$, bord compris.
+
+\paragraph{Régularité hors des triangles rectangles.}
+Pour un triangle non dégénéré, les angles sont dans $\left]0,\pi\right[$, et
+$\sin 2X = 0$ avec $X \in \left]0,\pi\right[$ équivaut à $X = \pi/2$. Hors
+des trois droites $A = \pi/2$, $B = \pi/2$ et $C = \pi/2$, chaque sinus garde
+donc un signe constant au voisinage de chaque point, les valeurs absolues
+peuvent y être retirées, et $\pi(\lambda + 1)\,\mathcal{S}$ est de
+classe~$C^\infty$ à l'intérieur de~$\mathcal{D}$ privé de ces droites. Dans le
+domaine d'étude, où $A$ est le plus grand angle, seule la droite
+$A = \pi/2$ en traverse l'intérieur~; d'après la sous-section~1.3,
+\[
+\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \sin B \sin C
+\quad\text{si } A \le \pi/2,
+\qquad
+\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \cos B \cos C
+\quad\text{si } A \ge \pi/2 .
+\]
+
+\paragraph{Le pli le long des triangles rectangles.}
+Au voisinage d'un point de la droite $A = \pi/2$ intérieur au domaine
+d'étude, $\sin 2B > 0$ et $\sin 2C > 0$, donc
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A,B)
+= \tfrac{1}{2}\bigl(\varepsilon \sin 2A + \sin 2B - \sin 2(A + B)\bigr),
+\]
+avec $\varepsilon = 1$ si $A \le \pi/2$ et $\varepsilon = -1$ si
+$A \ge \pi/2$. La différence entre les deux expressions vaut $-\sin 2A$, qui
+s'annule sur la droite~: les deux morceaux se raccordent continûment, et sur
+la droite $\pi(\lambda + 1)\,\mathcal{S}(\pi/2, B) = \sin 2B$.
+
+La dérivée partielle en~$A$, à $B$ fixé, vaut
+$\varepsilon \cos 2A - \cos 2(A + B)$. En $A = \pi/2$, où
+$\cos 2A = -1$ et $\cos 2(A + B) = \cos 2C$, ses limites à gauche et à droite
+sont
+\[
+\partial_A^-\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = -1 - \cos 2C ,
+\qquad
+\partial_A^+\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = 1 - \cos 2C ,
+\]
+avec $C = \pi/2 - B$. Le saut vaut~$2$ en tout point de la droite~: la
+fonction n'est différentiable en aucun point de la droite $A = \pi/2$. Le
+gradient saute du vecteur $(2,0)$, normal à la droite, tandis que la
+restriction à la droite, $B \mapsto \sin 2B$, est de classe~$C^\infty$. Le
+graphe présente donc un pli le long des triangles rectangles
+(figure~\ref{fig:S-fold}).
+
+Comme $-1 - \cos 2C = -2\cos^2 C$ et $1 - \cos 2C = 2\sin^2 C$, l'angle~$\theta$
+entre les deux demi-tangentes en un point du pli (ouverture du pli), dans le graphe de
+$A \mapsto \pi(\lambda + 1)\,\mathcal{S}(A,B)$ avec $A$ en radians, vaut
+\[
+\theta = \pi - \arctan\bigl(2\sin^2 C\bigr) - \arctan\bigl(2\cos^2 C\bigr),
+\qquad C = \pi/2 - B .
+\]
+Pour le triangle rectangle isocèle ($C = \pi/4$), $\theta = \pi/2$.
+
+Comme $-1 - \cos 2C \le 0 \le 1 - \cos 2C$, la restriction de
+$\pi(\lambda + 1)\,\mathcal{S}$ à une droite $B = \text{constante}$ a un
+minimum local en $A = \pi/2$~: le long de chacune de ces droites, le
+triangle rectangle est un minimum local. Sur tout le domaine d'étude, la
+restriction à la droite $B = B_0$, avec $B_0 \in \left]0, \pi/2\right[$, est
+définie pour $\max\bigl(B_0, (\pi - B_0)/2\bigr) \le A \le \pi - B_0$, et,
+comme $\sin C = \sin(A + B_0)$ et $\cos C = -\cos(A + B_0)$,
+\[
+\pi(\lambda + 1)\,\mathcal{S}(A, B_0) =
+\begin{cases}
+2 \sin A \,\sin B_0 \,\sin(A + B_0) & \text{si } A \le \pi/2,\\[2pt]
+-2 \sin A \,\cos B_0 \,\cos(A + B_0) & \text{si } A \ge \pi/2.
+\end{cases}
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_fold.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_fold.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_fold.pdf} non encore générée.}}%
+}
+\caption{Restrictions de $\pi(\lambda + 1)\,\mathcal{S}$ aux droites $B = B_0$ du domaine d'étude, pour $B_0 = \pi/12$, $\pi/6$, $\pi/4$, $\pi/3$, en fonction de~$A$. La droite verticale en pointillés est $A = \pi/2$, où chaque courbe présente un angle. La valeur de~$\lambda$ n'intervient pas. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_fold.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-fold}
+\end{figure}
+
+
+Les dérivées partielles restent bornées sur~$\mathcal{D}$ privé des trois
+droites~: $\pi(\lambda + 1)\,\mathcal{S}$ est lipschitzienne sur~$\mathcal{D}$.
+Le comportement au bord du domaine, formé des triangles dégénérés, est
+étudié avec les sections particulières (sous-section~2.5).
+
+\subsection{Sections particulières}
+
+On note encore $\pi(\lambda + 1)\,\mathcal{S}$ la fonction des angles
+étudiée à la sous-section précédente. Les sections ci-dessous sont ses
+restrictions à des segments du domaine d'étude~; chacune est une fonction
+d'une seule variable, dont on donne l'expression exacte. Sur le bord du
+domaine, formé des triangles dégénérés, $\pi(\lambda + 1)\,\mathcal{S}$ est
+définie par continuité.
+
+\paragraph{Rayons issus du sommet $A = \pi$.}
+Pour $t \in \left[0,+\infty\right]$, le rayon de rapport $B/C = t$ est formé
+des triangles
+\[
+A = \pi - u, \qquad B = \alpha u, \qquad C = (1 - \alpha)\, u,
+\qquad\text{avec}\quad \alpha = \frac{t}{1 + t} \in [0,1],
+\quad u = B + C \ge 0 .
+\]
+Les valeurs $t = 0$ et $t = +\infty$ correspondent aux côtés $B = 0$ et
+$C = 0$ du domaine. L'échange de $B$ et de~$C$ (sous-section~2.1) remplace
+$t$ par $1/t$ sans changer la valeur~; il suffit donc de prendre
+$t \in [0,1]$, c'est-à-dire $\alpha \in [0, 1/2]$, ce qui place le rayon dans
+la chambre $A \ge C \ge B$. Le rayon y reste tant que $A \ge C$, soit
+$u \le \pi/(2 - \alpha)$~; il aboutit alors au triangle isocèle $A = C$.
+
+Comme $\lvert \sin 2A \rvert = \lvert \sin 2u \rvert$, et que
+$\alpha u \le (1 - \alpha)\, u \le \pi/2$ sur ce segment, les expressions de
+la sous-section~1.3 donnent
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+\begin{cases}
+2 \sin u \,\cos(\alpha u)\, \cos\bigl((1 - \alpha) u\bigr)
+& \text{si } 0 \le u \le \pi/2 \quad (A \ge \pi/2),\\[4pt]
+2 \sin u \,\sin(\alpha u)\, \sin\bigl((1 - \alpha) u\bigr)
+& \text{si } \pi/2 \le u \le \pi/(2 - \alpha) \quad (A \le \pi/2).
+\end{cases}
+\]
+Les deux expressions valent $\sin(\alpha\pi)$ en $u = \pi/2$, point où le
+rayon traverse le pli de la sous-section~2.4. Pour $t = 1$, le rayon est la
+droite des triangles isocèles $B = C$, et il aboutit au triangle
+équilatéral, où la valeur est $3\sqrt3/4$ (figure~\ref{fig:S-rays-vertex}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_vertex.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_vertex.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_vertex.pdf} non encore générée.}}%
+}
+\caption{Sections de $\pi(\lambda + 1)\,\mathcal{S}$ le long des rayons issus du sommet $A = \pi$, pour $t = B/C = 0$, $1/4$, $1/2$, $1$, en fonction de $u = \pi - A$, jusqu'au triangle isocèle $A = C$. La droite verticale en pointillés est $u = \pi/2$~; la droite horizontale pointillée est le maximum $3\sqrt3/4$. La valeur de~$\lambda$ n'intervient pas. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_vertex.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-rays-vertex}
+\end{figure}
+
+
+\paragraph{Comportement au bord.}
+Les valeurs extrêmes de~$u$ et de~$t$ donnent le comportement sur le bord du
+domaine d'étude.
+\begin{itemize}
+\item \emph{Au sommet $A = \pi$.} Quand $u \to 0$,
+$\pi(\lambda + 1)\,\mathcal{S} = 2u + O(u^3)$, quel que soit~$t$~: la
+valeur tend vers~$0$, avec la même pente~$2$ dans toutes les directions.
+\item \emph{Sur le côté $B = 0$} ($t = 0$, $\alpha = 0$). Le segment
+s'arrête en $u = \pi/2$ et la seconde expression disparaît~; on obtient
+$\pi(\lambda + 1)\,\mathcal{S} = 2 \sin u \cos u = \sin 2C$, pour
+$C \in [0,\pi/2]$. La valeur n'est pas nulle sur ce côté~: elle s'annule
+seulement aux extrémités $(\pi, 0, 0)$ et $(\pi/2, 0, \pi/2)$, et atteint~$1$
+en $C = \pi/4$.
+\item \emph{Sur le côté $C = 0$.} Par l'échange de $B$ et de~$C$,
+$\pi(\lambda + 1)\,\mathcal{S} = \sin 2B$, pour $B \in [0,\pi/2]$.
+\end{itemize}
+Sur le bord du domaine d'étude, $\mathcal{S}$ ne s'annule donc qu'au sommet
+$A = \pi$ et aux deux triangles dégénérés $(\pi/2, 0, \pi/2)$ et
+$(\pi/2, \pi/2, 0)$.
+
+Pour les sections qui passent par les deux maxima, on sépare les triangles aigus et les triangles obtus, et l'on prend pour chacun le maximum qui s'y trouve comme centre d'un faisceau de plans verticaux (figure~\ref{fig:S-pencils}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_pencils.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_pencils.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_pencils.pdf} non encore générée.}}%
+}
+\caption{Les deux faisceaux vus de dessus, dans le plan $(A,B)$~: traces des plans verticaux passant par le triangle équilatéral $(\pi/3, \pi/3)$ pour les triangles aigus (en bleu), et par $(2\pi/3, \pi/6)$ pour les triangles obtus (en orange). La droite en tirets est le pli $A = \pi/2$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_pencils.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-pencils}
+\end{figure}
+
+\paragraph{Faisceau des triangles aigus, autour du triangle équilatéral.}
+Les triangles aigus du domaine d'étude ($A \le \pi/2$) forment le triangle de
+sommets $(\pi/3, \pi/3)$, $(\pi/2, 0)$ et $(\pi/2, \pi/2)$ dans le plan
+$(A,B)$. On les parcourt par les plans verticaux qui contiennent l'axe
+vertical passant par le triangle équilatéral, maximum de la
+sous-section~2.6~: pour un angle~$\theta$,
+\[
+A = \tfrac{\pi}{3} + r\cos\theta, \qquad
+B = \tfrac{\pi}{3} + r\sin\theta, \qquad
+C = \tfrac{\pi}{3} - r(\cos\theta + \sin\theta),
+\qquad 0 \le r \le r_\perp = \frac{\pi}{6\cos\theta} ,
+\]
+avec $\theta \in [-\arctan 2,\ \pi/4]$~; les valeurs extrêmes correspondent
+aux droites $A = C$ et $A = B$, et chaque coupe s'arrête au pli $A = \pi/2$,
+atteint en $r = r_\perp$. Le long de la coupe,
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+2 \sin\bigl(\tfrac{\pi}{3} + r\cos\theta\bigr)
+  \sin\bigl(\tfrac{\pi}{3} + r\sin\theta\bigr)
+  \sin\bigl(\tfrac{\pi}{3} - r(\cos\theta + \sin\theta)\bigr),
+\]
+et, au voisinage du triangle équilatéral,
+\[
+\pi(\lambda + 1)\,\mathcal{S}
+= \frac{3\sqrt3}{4} - \frac{\sqrt3}{2}\,(2 + \sin 2\theta)\, r^2 + O(r^3)~:
+\]
+la dérivée en $r = 0$ est nulle, et le coefficient de~$r^2$ est strictement
+négatif dans toutes les directions (figure~\ref{fig:S-rays-equilateral}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_equilateral.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_equilateral.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_equilateral.pdf} non encore générée.}}%
+}
+\caption{Sections de $\pi(\lambda + 1)\,\mathcal{S}$ dans les triangles aigus, le long des plans verticaux passant par le triangle équilatéral, pour $\theta = -\arctan 2$, $-\arctan(1/2)$, $0$, $\pi/4$, en fonction de~$r \in [0, r_\perp]$, jusqu'au pli $A = \pi/2$. La droite horizontale pointillée est le maximum $3\sqrt3/4$. La valeur de~$\lambda$ n'intervient pas. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_equilateral.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-rays-equilateral}
+\end{figure}
+
+\paragraph{Faisceau des triangles obtus, autour de $(2\pi/3, \pi/6)$.}
+Les triangles obtus du domaine d'étude ($A \ge \pi/2$) forment le triangle de
+sommets $(\pi/2, 0)$, $(\pi, 0)$ et $(\pi/2, \pi/2)$. On les parcourt par les
+plans verticaux qui contiennent l'axe vertical passant par le triangle
+$(2\pi/3, \pi/6, \pi/6)$, l'autre maximum~:
+\[
+A = \tfrac{2\pi}{3} + r\cos\theta, \qquad
+B = \tfrac{\pi}{6} + r\sin\theta, \qquad
+C = \tfrac{\pi}{6} - r(\cos\theta + \sin\theta),
+\qquad 0 \le r \le r_{\max} .
+\]
+Ce point est intérieur à la zone obtuse~: $\theta$ décrit un tour complet,
+et la coupe s'arrête au premier bord rencontré, le pli $A = \pi/2$, le côté
+$B = 0$ ou le côté $C = 0$, soit
+\[
+r_{\max} = \frac{\pi}{6\max\bigl(-\cos\theta,\ -\sin\theta,\ \cos\theta + \sin\theta\bigr)} .
+\]
+Le long de la coupe,
+\[
+\pi(\lambda + 1)\,\mathcal{S} =
+2 \sin\bigl(\tfrac{2\pi}{3} + r\cos\theta\bigr)
+  \cos\bigl(\tfrac{\pi}{6} + r\sin\theta\bigr)
+  \cos\bigl(\tfrac{\pi}{6} - r(\cos\theta + \sin\theta)\bigr),
+\]
+et le développement au voisinage du centre est le même que pour le faisceau
+des triangles aigus~:
+\[
+\pi(\lambda + 1)\,\mathcal{S}
+= \frac{3\sqrt3}{4} - \frac{\sqrt3}{2}\,(2 + \sin 2\theta)\, r^2 + O(r^3)
+\]
+(figure~\ref{fig:S-rays-obtuse}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_rays_obtuse.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_rays_obtuse.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_rays\_obtuse.pdf} non encore générée.}}%
+}
+\caption{Sections de $\pi(\lambda + 1)\,\mathcal{S}$ dans les triangles obtus, le long des plans verticaux passant par le triangle $(2\pi/3, \pi/6, \pi/6)$, pour $\theta = 0$, $\pi/4$, $3\pi/4$, $5\pi/4$, en fonction de~$r \in [0, r_{\max}]$. La droite horizontale pointillée est le maximum $3\sqrt3/4$. La valeur de~$\lambda$ n'intervient pas. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_rays_obtuse.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-rays-obtuse}
+\end{figure}
+
+\paragraph{Lien entre les deux faisceaux.}
+Dans les coordonnées $(A,B)$, l'application~$\Phi$ de la sous-section~2.2
+s'écrit $(A,B) \mapsto (\pi - A,\ A + B - \pi/2)$. Elle est affine, envoie le
+triangle équilatéral sur $(2\pi/3, \pi/6)$, et chaque droite passant par
+l'un sur une droite passant par l'autre, en conservant~$\mathcal{S}$. La
+coupe aiguë d'angle~$\theta$ est ainsi envoyée sur la coupe obtuse de
+direction $(-\cos\theta,\ \cos\theta + \sin\theta)$, parcourue avec
+$r' = \rho(\theta)\, r$, où
+$\rho(\theta) = \sqrt{1 + \cos^2\theta + \sin 2\theta}$~; les deux coupes ont
+le même profil. Ces images remplissent le triangle de sommets $(2\pi/3, \pi/6)$,
+$(\pi/2, 0)$ et $(\pi/2, \pi/2)$, c'est-à-dire les directions
+$\theta' \in [\pi - \arctan 2,\ 5\pi/4]$ du faisceau obtus. Les autres coupes
+obtuses traversent les triangles obtus pour lesquels $A - C > \pi/2$ ou
+$A - B > \pi/2$, qui n'ont pas de correspondant aigu dans le domaine d'étude
+(sous-section~2.2).
+
+\subsection{Points critiques et maxima locaux}
+
+D'après la sous-section~2.3, il suffit d'étudier $\pi(\lambda + 1)\,\mathcal{S}$,
+vue comme fonction de $(A,B)$ avec $C = \pi - A - B$. D'après la
+sous-section~2.4, elle est de classe~$C^\infty$ à l'intérieur du domaine
+d'étude, de part et d'autre de la droite $A = \pi/2$.
+
+\paragraph{Triangles aigus.}
+Pour $A < \pi/2$, $\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \sin B \sin C$. En
+dérivant, avec $\partial C/\partial A = \partial C/\partial B = -1$,
+\[
+\partial_A\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\sin B\,\bigl(\cos A \sin C - \sin A \cos C\bigr) = 2\sin B \sin(C - A),
+\]
+\[
+\partial_B\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr) = 2\sin A \sin(C - B).
+\]
+Comme $\sin A > 0$, $\sin B > 0$ et $\lvert C - A \rvert, \lvert C - B \rvert < \pi$,
+le gradient s'annule si et seulement si $A = B = C$~: le seul point critique
+est le triangle équilatéral, où $\pi(\lambda + 1)\,\mathcal{S} = 3\sqrt3/4$.
+D'après le développement de la sous-section~2.5, c'est un maximum local
+strict. C'est aussi le maximum de $2\sin A \sin B \sin C$ sur tous les
+triangles~: la fonction $\ln \sin$ est strictement concave sur
+$\left]0,\pi\right[$, donc
+\[
+\sin A \sin B \sin C \le \sin^3\!\Bigl(\frac{A + B + C}{3}\Bigr)
+= \Bigl(\frac{\sqrt3}{2}\Bigr)^{3},
+\]
+avec égalité si et seulement si $A = B = C$.
+
+\paragraph{Triangles obtus.}
+Pour $A > \pi/2$, $\pi(\lambda + 1)\,\mathcal{S} = 2\sin A \cos B \cos C$, et
+\[
+\partial_A\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\cos B\,\bigl(\cos A \cos C + \sin A \sin C\bigr) = 2\cos B \cos(A - C),
+\]
+\[
+\partial_B\bigl(\pi(\lambda + 1)\,\mathcal{S}\bigr)
+= 2\sin A\,\bigl(\cos B \sin C - \sin B \cos C\bigr) = 2\sin A \sin(C - B).
+\]
+Comme $\cos B > 0$, $\sin A > 0$ et $0 < A - C < \pi$, le gradient s'annule si
+et seulement si $A - C = \pi/2$ et $B = C$, c'est-à-dire pour le triangle
+$(2\pi/3, \pi/6, \pi/6)$, image du triangle équilatéral par~$\Phi$
+(sous-section~2.2). La valeur y est encore $3\sqrt3/4$. L'application~$\Phi$
+est affine en les angles et conserve $\mathcal{S}$~; elle envoie un voisinage
+du triangle équilatéral sur un voisinage de $(2\pi/3, \pi/6, \pi/6)$, qui est
+donc aussi un maximum local strict. Pour tout triangle~$T$ obtus en~$A$,
+$\Phi(T)$ est aigu, et
+$\pi(\lambda + 1)\,\mathcal{S}(T) = \pi(\lambda + 1)\,\mathcal{S}\bigl(\Phi(T)\bigr)
+\le 3\sqrt3/4$, avec égalité si et seulement si $\Phi(T)$ est équilatéral.
+
+\paragraph{Le pli.}
+En un point intérieur de la droite $A = \pi/2$, la restriction aux droites
+$B = \text{constante}$ a un minimum local strict (sous-section~2.4), donc ce
+point n'est pas un maximum local. La restriction à la droite elle-même,
+$B \mapsto \sin 2B$, a une dérivée non nulle si $B \neq \pi/4$, et un maximum
+en $B = \pi/4$~: aucun point du pli n'est un minimum local non plus.
+
+\paragraph{Conclusion.}
+À l'intérieur du domaine d'étude, $\pi(\lambda + 1)\,\mathcal{S}$ a exactement
+deux points critiques, le triangle équilatéral et le triangle
+$(2\pi/3, \pi/6, \pi/6)$, et aucun autre extremum local. Ce sont deux maxima
+stricts, de même valeur, qui est le maximum sur tout le domaine~:
+\[
+\max \mathcal{S}(\cdot,\lambda) = \frac{3\sqrt3}{4\pi(\lambda + 1)} .
+\]
+Sur le bord, les valeurs sont au plus~$1 < 3\sqrt3/4$ (sous-section~2.5). Le
+minimum, $0$, n'est atteint qu'au bord, aux trois triangles dégénérés
+$(\pi, 0, 0)$, $(\pi/2, 0, \pi/2)$ et $(\pi/2, \pi/2, 0)$~: à l'intérieur,
+les termes $\lvert\sin 2B\rvert$ et $\lvert\sin 2C\rvert$ sont strictement
+positifs.
+
+
+\subsection{Courbes de niveau}
+
+D'après la sous-section~2.3, la courbe de niveau $\mathcal{S}(\cdot,\lambda) = c$
+est la courbe de niveau $\pi(\lambda + 1)\,\mathcal{S} = k$ avec
+$k = \pi(\lambda + 1)\, c$~; elle ne dépend pas de~$\lambda$ une fois $k$
+fixé. D'après la sous-section~2.6, $k$ décrit $[0,\ 3\sqrt3/4]$.
+
+\paragraph{Une expression adaptée.}
+On pose $d = B - C$, de sorte que $B = (\pi - A + d)/2$ et
+$C = (\pi - A - d)/2$. Comme $2\sin B \sin C = \cos d + \cos A$ et
+$2\cos B \cos C = \cos d - \cos A$, les deux expressions de la
+sous-section~1.3 s'écrivent, sur le domaine d'étude,
+\[
+\pi(\lambda + 1)\,\mathcal{S} = \sin A\,\bigl(\cos d + \lvert \cos A \rvert\bigr),
+\]
+la valeur absolue réunissant le cas aigu ($\cos A \ge 0$) et le cas obtus
+($\cos A \le 0$). Dans les coordonnées $(A,d)$, le domaine d'étude est
+défini par $\lvert d \rvert \le 3A - \pi$ (condition $A \ge B$ et $A \ge C$)
+et $\lvert d \rvert \le \pi - A$ (condition $B, C \ge 0$)~; la première
+condition est la plus forte si $A \le \pi/2$, la seconde si $A \ge \pi/2$.
+
+\paragraph{Équation et paramétrage.}
+La courbe de niveau~$k$ a pour équation
+\[
+\cos d = \frac{k}{\sin A} - \lvert \cos A \rvert .
+\]
+Elle se paramètre donc par l'angle~$A$~: pour chaque $A \in \left]0,\pi\right[$,
+elle contient les points
+\[
+d = \pm \arccos\Bigl(\frac{k}{\sin A} - \lvert \cos A \rvert\Bigr),
+\]
+quand ce nombre existe et vérifie les deux conditions du domaine. En
+revenant à la constante~$c$ de l'équation $\mathcal{S}(T,\lambda) = c$, les
+triangles de la courbe de niveau sont donc
+\[
+B = \frac{1}{2}\left(\pi - A \pm \arccos\Bigl(\frac{\pi(\lambda + 1)\, c}{\sin A}
+- \lvert \cos A \rvert\Bigr)\right),
+\qquad C = \pi - A - B .
+\] Le
+nombre $k/\sin A - \lvert \cos A \rvert$ est au plus~$1$ si et seulement si
+\[
+k \le \sin A\,\bigl(1 + \lvert \cos A \rvert\bigr),
+\]
+le membre de droite étant la valeur sur la droite des triangles isocèles
+$d = 0$. Le changement de~$d$ en~$-d$ est l'échange de $B$ et de~$C$~: chaque
+courbe de niveau est symétrique par rapport à la droite $d = 0$
+(sous-section~2.1).
+
+\paragraph{La correspondance~$\Phi$ dans ces coordonnées.}
+Le triangle $\Phi(ABC)$ a pour angles $(\pi - A,\ \pi/2 - C,\ \pi/2 - B)$,
+donc $A' = \pi - A$ et $d' = (\pi/2 - C) - (\pi/2 - B) = d$. Dans les
+coordonnées $(A,d)$, $\Phi$ est la symétrie $A \mapsto \pi - A$, qui conserve
+$\sin A$ et $\lvert \cos A \rvert$, ce qui redonne
+$\mathcal{S} \circ \Phi = \mathcal{S}$. Elle envoie la partie aiguë de chaque
+courbe de niveau dans sa partie obtuse~: la condition $\lvert d \rvert \le 3A - \pi$
+devient $\lvert d \rvert \le 2\pi - 3A'$, plus forte que
+$\lvert d \rvert \le \pi - A'$ pour $A' \ge \pi/2$.
+
+\paragraph{Intersections particulières.}
+\begin{itemize}
+\item \emph{Le pli $A = \pi/2$.} L'équation devient $\cos d = k$~: la courbe
+de niveau~$k$ coupe le pli en $d = \pm\arccos k$ si $k \le 1$, et ne le
+coupe pas si $k > 1$.
+\item \emph{Les côtés $B = 0$ et $C = 0$.} Les valeurs y sont $\sin 2C$ et
+$\sin 2B$, au plus~$1$ (sous-section~2.5)~: les courbes de niveau $k > 1$ ne
+les rencontrent pas.
+\item \emph{Les niveaux extrêmes.} Pour $k = 3\sqrt3/4$, la courbe se réduit
+aux deux maxima, $(A,d) = (\pi/3, 0)$ et $(2\pi/3, 0)$. Pour $k = 0$, elle se
+réduit aux trois points du bord où $\mathcal{S}$ s'annule.
+\end{itemize}
+Pour $1 < k < 3\sqrt3/4$, la courbe de niveau~$k$ est donc formée d'une partie
+dans les triangles aigus et d'une partie dans les triangles obtus, séparées
+par le pli (figure~\ref{fig:S-level-curves}).
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_S_level_curves.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_S_level_curves.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_S\_level\_curves.pdf} non encore générée.}}%
+}
+\caption{Courbes de niveau $\pi(\lambda + 1)\,\mathcal{S} = k$ sur le domaine d'étude, en coordonnées $(A,B)$, pour $k = 0{,}2$, $0{,}4$, $0{,}6$, $0{,}8$, $1$, $1{,}1$, $1{,}2$, $1{,}27$, tracées à partir de leur paramétrage par~$A$. La droite en tirets est le pli $A = \pi/2$, la droite pointillée celle des triangles isocèles $B = C$~; les deux points noirs sont les maxima. La valeur de~$\lambda$ n'intervient pas. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/2-circle-construction/notebooks/fig_S_level_curves.ipynb}{ouvrir dans Colab}.}
+\label{fig:S-level-curves}
+\end{figure}
+
+\printeditnotes
+
+\clearpage
+\renewcommand{\contentsname}{Table des matières}
+\tableofcontents
+
+\end{document}
